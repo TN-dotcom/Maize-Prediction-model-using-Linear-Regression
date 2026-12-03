@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -18,10 +17,15 @@ st.set_page_config(
 # LOAD MODEL
 # ==========================================
 
-MODEL_PATH = (
-    Path(__file__).parent
-    / "models"
-    / "linear_regression.joblib"
+import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "models",
+    "linear_regression.joblib"
 )
 
 model = joblib.load(MODEL_PATH)
